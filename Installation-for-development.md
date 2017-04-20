@@ -40,16 +40,12 @@ $ sudo service redis-server start
 ```
 
 ##### Launching the server application :
+**With the `--dev` argument, js/css files are watched and the transpiled file is automatically built when changes occur.**
 ```bash
-$ python3.6 magrit_app/app.py -p 9999
+$ python3.6 magrit_app/app.py -p 9999 --dev
 DEBUG:aioredis:Creating tcp connection to ('0.0.0.0', 6379)
 INFO:magrit.main:serving on('0.0.0.0', 9999)
 ....
-```
-
-##### Running the test suite :
-```bash
-$ py.test tests/test.py
 ```
 
 ### 2/ Option B - Installing for development with a virtual-environment :
@@ -64,22 +60,15 @@ $ source venv/bin/activate
 (venv)$ python setup.py install
 ```
 
-##### Running the test suite :
-##### Basic tests without web browser (same than those runned on Travis) :
-```
-(venv)$ py.test tests/test.py
-```
-
-##### Tests using selenium webdriver API (require [chromedriver](https://sites.google.com/a/chromium.org/chromedriver/downloads) available) :
-(its actually 3 steps in one : launching the application, waiting for its start to be complete, then actually launching the test suite)
-```
-(venv)$ magrit & sleep 3 && py.test tests/tests_web.py
-```
-
 ##### Launching the application:
+**With the `--dev` argument, js/css files are watched and the transpiled file is automatically built when changes occur.**
 ```bash
 (venv)$ magrit -p 9999 --dev
 DEBUG:aioredis:Creating tcp connection to ('0.0.0.0', 6379)
 INFO:magrit.main:serving on('0.0.0.0', 9999)
 ....
 ```
+
+### 3/ Development
+When started with `--dev` argument the application automatically transpile Javascript file when modified.  
+If changes relate to the python application you have to restart it for them to be taken into account.
