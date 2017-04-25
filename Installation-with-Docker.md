@@ -1,11 +1,22 @@
 ### Deploying the application with Docker
-##### Using the latest version of the application (+ nginx for static files)
 
-The application to deploy may consist of two Docker containers:
+Be sure docker is installed and the docker service is running and you have a Linux/FreeBSD/MacOSX terminal open before following the next steps.
+  
+
+##### Easiest case : using the image hosted on [Docker Hub](https://hub.docker.com/r/magrit/magritapp/)
+```
+docker run -d -p "9999:9999" magrit/magritapp
+```
+The application is running, you can access it on http://localhost:9999/.
+  
+
+##### Other example : building the container yourself (+ nginx for static files)
+
+In this case the application to deploy may consist of two Docker containers:
 - one used to serve the `aiohttp` application with `Gunicorn` and to host the Redis service used;
 - the second is composed only of nginx, used in front-end of Gunicorn (i.g to buffer long requests, etc.) and to serve the static content.  
 
-This scenario is shown below, exposing publicly `Magrit` on the port 80. Be sure the docker service is running then open a Linux/FreeBSD/MacOSX terminal and type the following commands:
+This scenario is shown below, exposing publicly `Magrit` on the port 80:
 
 ```` bash
 cd /tmp/
@@ -36,6 +47,4 @@ docker run --publish "80:80" -dP --name nginx --link magritapp:magritapp nginx
 
 You can now access your own instance of the application on http://localhost/.
 
-It is also possible to build only the 'Magrit' image, containing the `aiohttp` application; static files are then directly served by `aiohttp`.  
-
-Using the flexibility offered by Docker, one may be able to compose it's deployement in a different way to better balance the load of users (i.g. 1 container for Redis, 1 container for Nginx and 2 or 3 others containers, each one running an instance of the `aiohttp` application via `Gunicorn`). If any interest we can releases the image of the main container on *Docker Hub*.
+Using the flexibility offered by Docker, one may be able to compose it's deployment in a different way to better balance the load of users (i.g. 1 container for Redis, 1 container for Nginx and 2 or 3 others containers, each one running an instance of the `aiohttp` application via `Gunicorn`).
