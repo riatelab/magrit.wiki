@@ -3,9 +3,9 @@
 Be sure docker is installed and the docker service is running and you have a Linux/FreeBSD/MacOSX terminal open before following the next steps.
   
 
-##### Easiest case : using the image hosted on [Docker Hub](https://hub.docker.com/r/magrit/magritapp/)
+##### Easiest case : using the image hosted on [Docker Hub](https://hub.docker.com/r/magrit/magrit/)
 ```
-docker run -d -p "9999:9999" magrit/magritapp
+docker run -d -p "9999:9999" magrit/magrit
 ```
 The application is running, you can access it on http://localhost:9999/.
   
