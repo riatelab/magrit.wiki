@@ -1,6 +1,6 @@
 ### Deploying the application with Docker
 
-Be sure docker is installed and the docker service is running and you have a Linux/FreeBSD/MacOSX terminal open before following the next steps.
+Be sure docker is installed and the docker service is running and you have a Linux/FreeBSD/MacOSX/Windows 10/... terminal open before following the next steps.
   
 
 ##### Easiest case : using the image hosted on [Docker Hub](https://hub.docker.com/r/magrit/magrit/)
