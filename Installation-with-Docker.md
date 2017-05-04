@@ -1,5 +1,7 @@
 ### Deploying the application with Docker
 
+> French version available on our [blog](http://magrit.hypotheses.org/392)
+
 Be sure docker is installed and the docker service is running and you have a Linux/FreeBSD/MacOSX/Windows 10/... terminal open before following the next steps.
   
 
