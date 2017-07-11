@@ -7,7 +7,7 @@ Be sure docker is installed and the docker service is running and you have a Lin
 
 ##### Easiest case : using the image hosted on [Docker Hub](https://hub.docker.com/r/magrit/magrit/)
 ```
-docker run -d -p "9999:9999" magrit/magrit
+docker run -d -p "9999:9999" --name magrit magrit/magrit
 ```
 The application is running, you can access it on http://localhost:9999/.
   
