@@ -13,7 +13,7 @@ $ sudo apt-get install -y gcc libpython3.6-dev python3.6 python3.6-dev python3-p
     redis-server libuv1-dev git wget libxslt1-dev libxml2 libxml2-dev libkml-dev libgeos-dev
 ```
 
-* **Manual installation of GDAL >= 2.1.0 :**
+* **Manual installation of GDAL >= 2.2.0:**
 ```
 $ cd /tmp && wget http://download.osgeo.org/gdal/2.2.3/gdal-2.2.3.tar.gz && tar -xvf gdal-2.2.3.tar.gz
 $ cd gdal-2.2.3/
@@ -22,12 +22,13 @@ $ make -s -j 4
 $ sudo make install
 ```
 
-* Other tools are/might be needed:
+* **Other tools needed:**
   - **`topojson`** (**required** by the application)
   - `babel-cli` (only for development)
 ```
 $ sudo npm -g install topojson babel-cli
 ```
+
 ### 2/ Option A - Installing for development with no virtual-environment :
 ##### Installation / compilation of the extensions :
 ```bash
