@@ -7,15 +7,17 @@ An explanation is also for an installation via Docker, which can make a deployme
 ### 1/ Installing the required packages on your system
 * **Packages provided by `apt`:**
 ```
-$ sudo apt-get install -y gcc libpython3.6-dev python3.6 python3.6-dev python3-pip \
+$ sudo apt-get install -y libpython3.6-dev python3.6 python3.6-dev python3-pip \
     libopenblas-dev libopenblas-base libfreetype6-dev libfreetype6 libproj-dev \
-    libspatialindex-dev libv8-3.14-dev libffi-dev nodejs nodejs-dev node-gyp npm git \
-    redis-server libuv1-dev git wget libxslt1-dev libxml2 libxml2-dev libkml-dev libgeos-dev
+    libspatialindex-dev libv8-3.14-dev libffi-dev nodejs nodejs-dev node-gyp \
+    libuv1-dev libxslt1-dev libxml2 libxml2-dev libkml-dev libgeos-dev \
+    npm git gcc redis-server wget 
 ```
 
 * **Manual installation of GDAL >= 2.2.0:**
 ```
-$ cd /tmp && wget http://download.osgeo.org/gdal/2.2.3/gdal-2.2.3.tar.gz && tar -xvf gdal-2.2.3.tar.gz
+$ wget http://download.osgeo.org/gdal/2.2.3/gdal-2.2.3.tar.gz
+$ tar -xvf gdal-2.2.3.tar.gz
 $ cd gdal-2.2.3/
 $ ./configure --with-static-proj4=/usr/lib --with-geos
 $ make -s -j 4
