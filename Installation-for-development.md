@@ -24,11 +24,9 @@ $ make -s -j 4
 $ sudo make install
 ```
 
-* **Other tools needed:**
-  - **`topojson`** (**required** by the application)
-  - `babel-cli` (only for development)
+* **Other tools needed: `topojson`** (**required** by the application)
 ```
-$ sudo npm -g install topojson babel-cli
+$ sudo npm -g install topojson
 ```
 
 ### 2/ Option A - Installing for development with no virtual-environment :
@@ -45,8 +43,16 @@ $ python3.6 setup.py build_ext --inplace
 $ sudo service redis-server start
 ```
 
+##### Installing the required libraries for the client application:
+Go in the `client` folder and run `npm install` (no need to be root) to install JS dependencies and the various packages required to build the JS code (such as `webpack`):  
+```
+$ cd client/
+$ npm install
+$ cd ..
+```
+
 ##### Launching the server application :
-**With the `--dev` argument, js/css files are watched and the transpiled file is automatically built when changes occur.**
+**With the `--dev` argument, js/css files are watched and a transpiled file is automatically built when changes occur.**
 ```bash
 $ python3.6 magrit_app/app.py -p 9999 --dev
 DEBUG:aioredis:Creating tcp connection to ('0.0.0.0', 6379)
@@ -66,8 +72,18 @@ $ source venv/bin/activate
 (venv)$ python setup.py install
 ```
 
+
+##### Installing the required libraries for the client application:
+Go in the `client` folder and run `npm install` (no need to be root) to install JS dependencies and the various packages required to build the JS code (such as `webpack`):  
+```
+$ cd client/
+$ npm install
+$ cd ..
+```
+
+
 ##### Launching the application:
-**With the `--dev` argument, js/css files are watched and the transpiled file is automatically built when changes occur.**
+**With the `--dev` argument, js/css files are watched and a transpiled file is automatically built when changes occur.**
 ```bash
 (venv)$ magrit -p 9999 --dev
 DEBUG:aioredis:Creating tcp connection to ('0.0.0.0', 6379)
@@ -76,5 +92,5 @@ INFO:magrit.main:serving on('0.0.0.0', 9999)
 ```
 
 ### 3/ Development
-When started with `--dev` argument the application automatically transpile JavaScript file when modified.  
+When started with `--dev` argument the application automatically transpile JavaScript files when modified.  
 If changes relate to the python application you have to restart it for them to be taken into account.
