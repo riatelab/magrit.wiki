@@ -34,7 +34,7 @@ $ sudo npm -g install topojson
 ```bash
 $ git clone https://github.com/riatelab/magrit
 $ cd magrit
-$ pip3.6 install -r requirements-dev.txt
+$ pip3.6 install -r requirements/dev.txt
 $ python3.6 setup.py build_ext --inplace
 ```
 
@@ -68,7 +68,7 @@ $ git clone https://github.com/riatelab/magrit
 $ cd magrit
 $ virtualenv venv -p /usr/bin/python3.6
 $ source venv/bin/activate
-(venv)$ pip install -r requirements-dev.txt
+(venv)$ pip install -r requirements/dev.txt
 (venv)$ python setup.py install
 ```
 
