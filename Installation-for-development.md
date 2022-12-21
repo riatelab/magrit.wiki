@@ -25,8 +25,8 @@ $ sudo npm -g install topojson
 ```bash
 $ git clone https://github.com/riatelab/magrit
 $ cd magrit
-$ pip3.10 install -r requirements/dev.txt
-$ python3.10 setup.py build_ext --inplace
+$ pip3.11 install -r requirements/dev.txt
+$ python3.11 setup.py build_ext --inplace
 ```
 
 ##### Launching the redis service :
@@ -45,7 +45,7 @@ $ cd ..
 ##### Launching the server application :
 **With the `--dev` argument, js/css files are watched and a transpiled file is automatically built when changes occur.**
 ```bash
-$ python3.10 magrit_app/app.py -p 9999 --dev
+$ python3.11 magrit_app/app.py -p 9999 --dev
 DEBUG:aioredis:Creating tcp connection to ('0.0.0.0', 6379)
 INFO:magrit.main:serving on('0.0.0.0', 9999)
 ....
@@ -60,7 +60,7 @@ $ cd magrit
 $ virtualenv venv -p /usr/bin/python3.10
 $ source venv/bin/activate
 (venv)$ pip install -r requirements/dev.txt
-(venv)$ python setup.py install
+(venv)$ python setup.py build_ext --inplace
 ```
 
 
@@ -76,7 +76,7 @@ $ cd ..
 ##### Launching the application:
 **With the `--dev` argument, js/css files are watched and a transpiled file is automatically built when changes occur.**
 ```bash
-(venv)$ magrit -p 9999 --dev
+(venv)$ python magrit_app/app.py -p 9999 --dev
 DEBUG:aioredis:Creating tcp connection to ('0.0.0.0', 6379)
 INFO:magrit.main:serving on('0.0.0.0', 9999)
 ....
