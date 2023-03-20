@@ -57,7 +57,7 @@ INFO:magrit.main:serving on('0.0.0.0', 9999)
 $ sudo service redis-server start
 $ git clone https://github.com/riatelab/magrit
 $ cd magrit
-$ virtualenv venv -p /usr/bin/python3.10
+$ virtualenv venv -p /usr/bin/python3.11
 $ source venv/bin/activate
 (venv)$ pip install -r requirements/dev.txt
 (venv)$ python setup.py build_ext --inplace
@@ -65,10 +65,11 @@ $ source venv/bin/activate
 
 
 ##### Installing the required libraries for the client application:
-Go in the `client` folder and run `npm install` (no need to be root) to install JS dependencies and the various packages required to build the JS code (such as `webpack`):  
+Go in the `client` folder and run `npm install` (no need to be root) to install JS dependencies and the various packages required to build the JS code (such as `webpack`) and build manually the JS code the first time :  
 ```
 $ cd client/
 $ npm install
+$ npm run build
 $ cd ..
 ```
 
